@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pealim Parser
 // @namespace    http://tampermonkey.net/
-// @version      2026-10-25
+// @version      2026-11-06
 // @description  try to take over the world!
 // @author       Arseny Afonin
 // @match        https://www.pealim.com/ru*
@@ -10,7 +10,7 @@
 // @grant        GM_setClipboard
 // ==/UserScript==
 
-// 'past' or 'future' or empty
+// 'reg', 'past', 'future', or 'passive'
 var VERB_PATTERN = "reg";
 
 // ' /' for Android or ',' for iPhone

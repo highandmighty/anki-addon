@@ -1,4 +1,4 @@
-// 'past' or 'future' or else
+// 'reg', 'past', 'future', or 'passive'
 var VERB_PATTERN="reg";
 
 // ' /' for Anki on Android or ',' for Anki on iPhone

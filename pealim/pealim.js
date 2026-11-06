@@ -1,4 +1,4 @@
-// 'past' or 'future' or empty
+// 'reg', 'past', 'future', or 'passive'
 var VERB_PATTERN = "reg";
 // ' /' for Android or ',' for iPhone
 var DELIMETER = " /";
@@ -10,7 +10,10 @@ const verb_ids = [
 	"PERF-1s", "PERF-1p", "PERF-2ms", "PERF-2fs", "PERF-2mp",
 	"PERF-3ms", "PERF-3fs", "PERF-3p",
 	"IMPF-1s", "IMPF-1p", "IMPF-2ms", "IMPF-2fs", "IMPF-2mp",
-	"IMPF-3ms", "IMPF-3fs", "IMPF-3mp"
+	"IMPF-3ms", "IMPF-3fs", "IMPF-3mp",
+	"passive-AP-ms", "passive-AP-fs", "passive-AP-mp",
+	"passive-PERF-1s", "passive-PERF-3ms", "passive-PERF-3fs",
+	"passive-IMPF-1s", "passive-IMPF-2ms", "passive-IMPF-3mp"
 	];
 const adj_ids = ["ms-a", "fs-a", "mp-a", "fp-a"];
 const data_w = {};
@@ -104,17 +107,20 @@ function patternAdj(objects) {
 
 // Pattern for verbs
 function patternVerb(objects, sep="", pron=false) {
-	
+	var pronLocal = pron ? pronouns : ["", "", ""];
+
 	if (typeof VERB_PATTERN !== 'undefined' && VERB_PATTERN === "past") {
 		// Grammar version: Past tense
-		return `${objects['PERF-1s']}${DELIMETER} ${objects['PERF-1p']}${sep}<br/>${objects['PERF-2ms']}, ${objects['PERF-2fs']}${DELIMETER} ${objects['PERF-2mp']}${sep}<br/>${objects['PERF-3ms']}, ${objects['PERF-3fs']}${DELIMETER} ${objects['PERF-3p']}${sep}<br/>${objects['INF-L']}`
+		return `${objects['PERF-1s']}${DELIMETER} ${objects['PERF-1p']}${sep}<br/>${objects['PERF-2ms']}, ${objects['PERF-2fs']}${DELIMETER} ${objects['PERF-2mp']}${sep}<br/>${pronLocal[0]}${objects['PERF-3ms']}, ${pronLocal[1]}${objects['PERF-3fs']}${DELIMETER} ${pronLocal[2]}${objects['PERF-3p']}${sep}<br/>${objects['INF-L']}`
 	} else if (typeof VERB_PATTERN !== 'undefined' && VERB_PATTERN === "future") {
 		// Grammar version: Future tense
-		var pronLocal = pron ? pronouns : ["", "", ""];
 		return `${objects['IMPF-1s']}${DELIMETER} ${objects['IMPF-1p']}${sep}<br/>${objects['IMPF-2ms']}, ${objects['IMPF-2fs']}${DELIMETER} ${objects['IMPF-2mp']}${sep}<br/>${pronLocal[0]}${objects['IMPF-3ms']}, ${pronLocal[1]}${objects['IMPF-3fs']}${DELIMETER} ${pronLocal[2]}${objects['IMPF-3mp']}${sep}<br/>${objects['INF-L']}`
+	} else if (typeof VERB_PATTERN !== 'undefined' && VERB_PATTERN === "passive") {
+		// Passive voice version
+		return `${objects['passive-AP-ms']}${DELIMETER} ${objects['passive-AP-fs']}${DELIMETER} ${objects['passive-AP-mp']}${sep}<br/>${objects['passive-PERF-1s']}${DELIMETER} ${pronLocal[0]}${objects['passive-PERF-3ms']}${DELIMETER} ${pronLocal[1]}${objects['passive-PERF-3fs']}${sep}<br/>${objects['passive-IMPF-1s']}${DELIMETER} ${pronLocal[1]}${objects['passive-IMPF-2ms']}${DELIMETER} ${pronLocal[2]}${objects['passive-IMPF-3mp']}`;
 	} else {
 		// Regular version
-		return `${objects['AP-ms']}${DELIMETER} ${objects['AP-fs']}${DELIMETER} ${objects['AP-mp']}${DELIMETER} ${objects['INF-L']}${sep}<br/>${objects['PERF-1s']}${DELIMETER} ${objects['PERF-3ms']}${DELIMETER} ${objects['PERF-3fs']}${sep}<br/>${objects['IMPF-1s']}${DELIMETER} ${objects['IMPF-1p']}${DELIMETER} ${objects['IMPF-2ms']}${DELIMETER} ${objects['IMPF-3mp']}`;
+		return `${objects['AP-ms']}${DELIMETER} ${objects['AP-fs']}${DELIMETER} ${objects['AP-mp']}${DELIMETER} ${objects['INF-L']}${sep}<br/>${objects['PERF-1s']}${DELIMETER} ${pronLocal[0]}${objects['PERF-3ms']}${DELIMETER} ${pronLocal[1]}${objects['PERF-3fs']}${sep}<br/>${objects['IMPF-1s']}${DELIMETER} ${objects['IMPF-1p']}${DELIMETER} ${pronLocal[1]}${objects['IMPF-2ms']}${DELIMETER} ${pronLocal[2]}${objects['IMPF-3mp']}`;
 	}
 }
 
