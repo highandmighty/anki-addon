@@ -26,13 +26,9 @@ function processExplanation(explanation) {
 }
 
 function ravMilimParser_v2() {
-    var definitionTab = document.querySelector(
+    const definitionTab = document.querySelector(
         'button[data-text="הסבר"][class*="Tabs_tab_selected"]');
-    if (!definitionTab) {
-        var selectedText = window.getSelection().toString();
-        copyToClipboard(selectedText);
-        return;
-    }
+    if (!definitionTab) return false;
 
     var markdown = '';
     var html = document.getSelection().getRangeAt(0).cloneContents();
@@ -53,6 +49,7 @@ function ravMilimParser_v2() {
     
     // console.log(markdown.trim());
     copyToClipboard(markdown.trim());
+    return true;
 }
 
 function hebrewAcademyParser() {
@@ -204,7 +201,7 @@ document.addEventListener('copy', function(event) {
     console.log("copy triggered!");
 
     if (window.location.hostname === 'www.ravmilim.com') {
-        ravMilimParser_v2();
+        if (!ravMilimParser_v2()) return;
     } else if (window.location.hostname === 'hebrew-academy.org.il') {
         if (!hebrewAcademyParser()) return;
     } else if (window.location.hostname === 'milog.co.il') {
